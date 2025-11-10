@@ -1,10 +1,12 @@
 import React from "react";
-
 function CartWidget() {
   return (
-    <div className="text-white fs-4">
+    <button className="btn btn-outline-light ms-3 position-relative">
       🛒
-    </div>
+      <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        2
+      </span>
+    </button>
   );
 }
 
