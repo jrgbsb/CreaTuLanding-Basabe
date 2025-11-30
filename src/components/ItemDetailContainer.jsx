@@ -1,22 +1,41 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getProductoPorId } from "../data/productos";
 import ItemDetail from "./ItemDetail";
+import { getProductById } from "../services/firestore";
+import { productos as mockProductos } from "../data/productos";
 
 function ItemDetailContainer() {
-  const [producto, setProducto] = useState(null);
   const { id } = useParams();
+  const [producto, setProducto] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getProductoPorId(id)
-      .then((res) => setProducto(res))
-      .catch((err) => console.error(err));
+    setLoading(true);
+    const fetch = async () => {
+      try {
+        const p = await getProductById(id);
+        if (p) setProducto(p);
+        else {
+          const local = mockProductos.find(m => String(m.id) === String(id));
+          setProducto(local || null);
+        }
+      } catch (err) {
+        console.warn("Firestore error, usando mock local", err);
+        const local = mockProductos.find(m => String(m.id) === String(id));
+        setProducto(local || null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetch();
   }, [id]);
+
+  if (loading) return <p className="text-center my-4">Cargando producto...</p>;
+  if (!producto) return <h3 className="text-center my-4">Producto no encontrado</h3>;
 
   return (
     <div className="container my-4">
-      {producto ? <ItemDetail producto={producto} /> : <p>Cargando producto...</p>}
+      <ItemDetail producto={producto} />
     </div>
   );
 }

@@ -1,47 +1,38 @@
-const productos = [
+export const productos = [
   {
     id: "1",
-    nombre: "Croquetas Premium Gato",
+    nombre: "Croquetas Gato Premium",
     categoria: "gatos",
-    precio: 1200,
-    descripcion: "Alimento balanceado para gatos adultos.",
-    imagen: "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.purina.com.ar%2Fcatchow%2Fproductos%2Festerilizados-pescado&psig=AOvVaw2yScBh5k8Hb2iphtQHBBxR&ust=1762876076962000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCLj4wqT355ADFQAAAAAdAAAAABAEhttps://placekitten.com/400/300",
+    precio: 2500,
+    descripcion: "Alimento balanceado premium para gatos adultos.",
+    stock: 20,
+    imagen: "https://via.placeholder.com/800x600?text=Croquetas+Gato"
   },
   {
     id: "2",
-    nombre: "Cama Suave para Gato",
+    nombre: "Juguete Ratón",
     categoria: "gatos",
-    precio: 3400,
-    descripcion: "Cama acolchonada con funda lavable.",
-    imagen: "https://placekitten.com/401/300",
+    precio: 1200,
+    descripcion: "Divertido juguete de felpa con forma de ratón.",
+    stock: 15,
+    imagen: "https://via.placeholder.com/800x600?text=Juguete+Ratón"
   },
   {
     id: "3",
-    nombre: "Croquetas Perro Mediano",
+    nombre: "Collar para Perro",
     categoria: "perros",
-    precio: 2500,
-    descripcion: "Nutrición completa para perros medianos.",
-    imagen: "https://place-puppy.com/400x300",
+    precio: 1800,
+    descripcion: "Collar ajustable de cuero resistente.",
+    stock: 10,
+    imagen: "https://via.placeholder.com/800x600?text=Collar+Perro"
   },
   {
     id: "4",
-    nombre: "Correa reforzada",
+    nombre: "Cama para Mascotas",
     categoria: "accesorios",
-    precio: 800,
-    descripcion: "Correa resistente de nylon trenzado.",
-    imagen: "https://via.placeholder.com/400x300?text=Correa",
-  },
+    precio: 4200,
+    descripcion: "Cama acolchada para perros o gatos.",
+    stock: 8,
+    imagen: "https://via.placeholder.com/800x600?text=Cama+Mascotas"
+  }
 ];
-
-export const getProductos = () => {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(productos), 500);
-  });
-};
-
-export const getProductoPorId = (id) => {
-  return new Promise((resolve) => {
-    const producto = productos.find((p) => p.id === id);
-    setTimeout(() => resolve(producto), 500);
-  });
-};

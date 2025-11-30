@@ -7,29 +7,16 @@ function NavBar() {
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
       <div className="container">
         <Link to="/" className="navbar-brand fw-bold">🐱 Aragon Store</Link>
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
+        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarNav">
+        <div className="collapse navbar-collapse" id="nav">
           <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <Link to="/categoria/gatos" className="nav-link">Gatos</Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/categoria/perros" className="nav-link">Perros</Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/categoria/accesorios" className="nav-link">Accesorios</Link>
-            </li>
-            <li className="nav-item">
-              <CartWidget />
-            </li>
+            <li className="nav-item"><Link to="/categoria/gatos" className="nav-link">Gatos</Link></li>
+            <li className="nav-item"><Link to="/categoria/perros" className="nav-link">Perros</Link></li>
+            <li className="nav-item"><Link to="/categoria/accesorios" className="nav-link">Accesorios</Link></li>
+            <li className="nav-item"><CartWidget /></li>
           </ul>
         </div>
       </div>

@@ -1,29 +1,36 @@
-import React from "react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getProductos } from "../data/productos";
 import ItemList from "./ItemList";
+import { getProducts, getProductsByCategory } from "../services/firestore";
+import { productos as mockProductos } from "../data/productos";
 
 function ItemListContainer({ greeting }) {
-  const [productos, setProductos] = useState([]);
   const { categoriaId } = useParams();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getProductos()
-      .then((res) => {
-        if (categoriaId) {
-          setProductos(res.filter((p) => p.categoria === categoriaId));
-        } else {
-          setProductos(res);
-        }
-      })
-      .catch((error) => console.error(error));
+    setLoading(true);
+    // Intentar obtener de Firestore, si falla usar mock local
+    const fetch = async () => {
+      try {
+        const data = categoriaId ? await getProductsByCategory(categoriaId) : await getProducts();
+        setItems(data);
+      } catch (err) {
+        console.warn("Firestore error, usando mock local", err);
+        const filtered = categoriaId ? mockProductos.filter(p => p.categoria === categoriaId) : mockProductos;
+        setItems(filtered);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetch();
   }, [categoriaId]);
 
   return (
     <div className="container my-4">
-      <h2 className="text-center mb-4">{greeting || "Catálogo de Productos"}</h2>
-      <ItemList productos={productos} />
+      <h2 className="text-center mb-4">{greeting || (categoriaId ? `Categoría: ${categoriaId}` : "Catálogo")}</h2>
+      {loading ? <p className="text-center">Cargando productos...</p> : <ItemList productos={items} />}
     </div>
   );
 }

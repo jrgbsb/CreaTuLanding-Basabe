@@ -4,15 +4,17 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  margin: 0;
 }
 
 main {
   flex: 1;
 }
 
-h2, h4 {
-  color: #333;
+.card img {
+  object-fit: cover;
 }
+
 
 /* --- Layout base --- */
 html, body {
